@@ -1,0 +1,168 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0a0f1d;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba(127, 90, 240, 0.25), transparent 42%),
+    radial-gradient(circle at bottom, rgba(34, 211, 238, 0.18), transparent 44%),
+    linear-gradient(180deg, #12182e 0%, #090d1f 100%);
+}
+
+body {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+canvas {
+  display: block;
+}
+
+#loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 10;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(34, 211, 238, 0.18), transparent 32%),
+    linear-gradient(180deg, rgba(9, 13, 31, 0.92), rgba(9, 13, 31, 0.98));
+  transition: opacity 220ms ease;
+}
+
+#loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-card {
+  width: min(88vw, 460px);
+  box-sizing: border-box;
+  padding: 28px;
+  border-radius: 28px;
+  background: rgba(18, 24, 46, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  color: #f5f7ff;
+  text-align: center;
+}
+
+.loading-card h1 {
+  margin: 12px 0 10px;
+  font-size: clamp(28px, 5vw, 40px);
+}
+
+.loading-card p {
+  margin: 0;
+  color: rgba(245, 247, 255, 0.78);
+  line-height: 1.5;
+}
+
+.loading-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.16);
+  color: #7dd3fc;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.name-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(5, 10, 24, 0.38);
+}
+
+.name-overlay__panel {
+  width: min(92vw, 520px);
+  box-sizing: border-box;
+  padding: 28px;
+  border-radius: 30px;
+  background: rgba(17, 25, 47, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+  display: grid;
+  gap: 14px;
+  color: #f8fbff;
+}
+
+.name-overlay__badge {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.18);
+  color: #c4b5fd;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.name-overlay__panel h2 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 42px);
+}
+
+.name-overlay__panel p,
+.name-overlay__hint {
+  margin: 0;
+  color: rgba(248, 251, 255, 0.78);
+  line-height: 1.5;
+}
+
+.name-overlay__input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fbff;
+  padding: 16px 18px;
+  font-size: 22px;
+  outline: none;
+}
+
+.name-overlay__input:focus {
+  border-color: rgba(34, 211, 238, 0.7);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+}
+
+.name-overlay__button {
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+  color: #fff;
+  padding: 16px 18px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}

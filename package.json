@@ -1,0 +1,18 @@
+{
+  "name": "from-zero-to-empire",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Story-driven HTML5 clicker about rebuilding life for Yandex Games",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.6"
+  }
+}
